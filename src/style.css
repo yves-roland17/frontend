@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 antialiased;
+    background: linear-gradient(135deg, #e0f2fe 0%, #ffedd5 50%, #fed7aa 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+  .product-card {
+    animation: fade-up 0.5s both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(31, 38, 135, 0.12);
+  }
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .glass-input {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+  }
+  .glass-input:focus {
+    background: rgba(255, 255, 255, 0.8);
+    outline: none;
+    border-color: #000;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-black px-8 py-3 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-whatsapp {
+    @apply inline-flex w-full items-center justify-center gap-3 rounded-xl bg-whatsapp py-4 text-lg font-bold text-white shadow-lg transition hover:bg-whatsapp-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .field-label { @apply mb-1 block text-sm font-medium text-gray-700; }
+  .field-error { @apply mt-1 text-xs text-red-600; }
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.catalog-grid > :nth-child(2) { animation-delay: 0.06s; }
+.catalog-grid > :nth-child(3) { animation-delay: 0.12s; }
+.catalog-grid > :nth-child(4) { animation-delay: 0.18s; }
+.catalog-grid > :nth-child(5) { animation-delay: 0.24s; }
+.catalog-grid > :nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
